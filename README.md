@@ -44,7 +44,7 @@ The frontend and backend are served together by the Java application. There is n
 - Adjustable idle locking, hidden-tab locking, and best-effort clipboard clearing.
 - Encrypted backup export and password-checked backup restore.
 - Local file validation and atomic file replacement.
-- **Sync** and **Set up 2FA** controls that open compact “Coming soon” notices. These controls are placeholders; current vault data stays on this device.
+- **Sync** and **Set up 2FA** controls that open compact "Coming soon" notices. These controls are placeholders; current vault data stays on this device.
 
 ### Technology summary
 
@@ -59,7 +59,7 @@ The frontend and backend are served together by the Java application. There is n
 
 ## Requirements
 
-- **Java 21 or newer JDK**. The project compiles against Java 21; a newer JDK can run it as long as IntelliJ/Maven uses Java 21 compatibility.
+- **Java 21 or newer JDK.** The project compiles against Java 21; a newer JDK can run it as long as IntelliJ/Maven uses Java 21 compatibility.
 - **IntelliJ IDEA** for the simplest setup when Maven is not installed separately.
 - A modern browser with Web Crypto support, such as a current version of Chrome, Edge, or Firefox.
 - Internet access may be needed the first time IntelliJ resolves Maven dependencies. Once dependencies are cached, the app itself runs locally.
@@ -71,25 +71,15 @@ The source is a Maven project described by `pom.xml`. IntelliJ includes Maven in
 These steps start both the frontend and backend from the same Java process.
 
 1. Start IntelliJ IDEA.
-2. Select **File → Open** and choose the project folder:
-
-   ```text
-   D:\VaultX 2
-   ```
-
+2. Select **File → Open** and choose the project folder (for example `D:\VaultX 2`).
 3. If IntelliJ asks how to open the project, open it as a project and trust the project files.
 4. Open **File → Project Structure → Project** and set **Project SDK** to Java 21 or newer. Java 21 is the project language/API target. If your JDK does not appear, add the folder containing it.
 5. IntelliJ should detect `pom.xml` and import the Maven project. Accept the import and wait for dependency resolution and indexing to finish. You can use the Maven tool window's reload action if the project has not imported.
-6. Open this source file:
-
-   ```text
-   src/main/java/app/App.java
-   ```
-
+6. Open the source file `src/main/java/app/App.java`.
 7. Click the green run icon next to `main`, or right-click the file and choose **Run 'App.main()'**. If IntelliJ asks for a run configuration, use `app.App` and the VaultX Local module classpath.
 8. Wait for the run console to show that Spring Boot started and Tomcat is listening on port `8080`.
-9. Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in your browser.
-10. To check the backend independently, open [http://127.0.0.1:8080/api/health](http://127.0.0.1:8080/api/health). It should return `status: ok` and `storage: local-encrypted-file`.
+9. Open <http://127.0.0.1:8080/> in your browser.
+10. To check the backend independently, open <http://127.0.0.1:8080/api/health>. It should return `status: ok` and `storage: local-encrypted-file`.
 11. On the app page, choose **Create account**, enter a local account name, and set a master password of at least 12 characters. Later, use **Log in** to select and unlock the account.
 
 When frontend files change, stop and restart the application if needed, then hard-refresh the browser with **Ctrl+F5** so it loads the updated static files.
@@ -477,7 +467,7 @@ Account names are unique case-insensitively. Account file IDs are either `legacy
 
 | What you see | What to check |
 | --- | --- |
-| “Local app unavailable” on the access screen | Start `app.App` in IntelliJ, wait for the Spring Boot startup message, then reload `http://127.0.0.1:8080/`. |
+| "Local app unavailable" on the access screen | Start `app.App` in IntelliJ, wait for the Spring Boot startup message, then reload `http://127.0.0.1:8080/`. |
 | Browser cannot open the page | Confirm the Run console shows port `8080`; if another program uses it, stop that program or change `server.port`. |
 | Port 8080 is already in use | Change `server.port` in `application.properties`, restart, and open the new localhost port. |
 | Updated frontend is not visible | Stop and restart the app so updated static resources are served, then press **Ctrl+F5** in the browser. |
@@ -507,5 +497,3 @@ The account file path is shown in Settings. `accounts.json` and all account vaul
 
 - [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) maps the folders and explains how the Java services and browser frontend fit together.
 - [context.md](context.md) is a concise technical handoff for future coding work and AI assistants.
-#   V a u l t X  
- 
